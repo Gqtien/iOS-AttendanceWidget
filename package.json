@@ -1,0 +1,15 @@
+{
+	"version": "1.0.0",
+	"scripts": {
+		"build": "skit build",
+		"dev": "skit dev",
+		"lint": "biome check .",
+		"format": "biome check --write ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.12",
+		"@types/bun": "latest",
+		"@types/scriptable-ios": "^1.7.9",
+		"scriptable-kit": "^1.2.0"
+	}
+}

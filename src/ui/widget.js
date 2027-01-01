@@ -1,0 +1,70 @@
+import { DASHBOARD_URL, REFRESH_MS } from "../settings";
+import { badgeStat, monthStat, notice } from "./content";
+import { circle } from "./layouts/circle";
+import { rectangle } from "./layouts/rectangle";
+import { small } from "./layouts/small";
+import { COLORS } from "./style";
+
+function background() {
+	const gradient = new LinearGradient();
+	gradient.colors = [COLORS.backgroundTop, COLORS.backgroundBottom];
+	gradient.locations = [0, 1];
+	gradient.startPoint = new Point(0, 0);
+	gradient.endPoint = new Point(0, 1);
+	return gradient;
+}
+
+function addCentered(stack) {
+	const spacerMinimum = 8;
+	stack.spacing = -spacerMinimum;
+	stack.addSpacer();
+	const child = stack.addStack();
+	stack.addSpacer();
+	return child;
+}
+
+function addBody(button) {
+	const area = button.addStack();
+	area.layoutVertically();
+	area.backgroundColor = COLORS.tapArea;
+
+	const row = addCentered(area);
+	const body = addCentered(row);
+	body.layoutVertically();
+	return body;
+}
+
+export function buildWidget(data) {
+	const now = Date.now();
+	let badge = null;
+	if (data.badge?.expiresAt > now) {
+		badge = data.badge;
+	}
+
+	const widget = new ListWidget();
+	widget.backgroundGradient = background();
+	widget.setPadding(0, 0, 0, 0);
+	widget.url = data.needsLogin ? URLScheme.forRunningScript() : DASHBOARD_URL;
+	widget.refreshAfterDate = new Date(Math.min(now + REFRESH_MS, badge?.expiresAt ?? Infinity));
+
+	const button = widget.addStack();
+	if (!data.needsLogin) {
+		button.setAction("Refresh", { id: "refresh" });
+	}
+
+	const layouts = {
+		accessoryCircular: circle,
+		accessoryInline: rectangle,
+		accessoryRectangular: rectangle,
+	};
+	const layout = layouts[config.widgetFamily] ?? small;
+	const body = addBody(button);
+	if (data.updatedAt) {
+		const stats = [monthStat(data.month), badgeStat(badge)];
+		layout.addStats(body, stats, data.updatedAt);
+	} else {
+		layout.addNotice(body, notice(data));
+	}
+
+	return widget;
+}

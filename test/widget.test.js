@@ -1,0 +1,125 @@
+import { expect, test } from "bun:test";
+import { StudentPhone } from "./phone";
+import scenarios, { badgedFor, signedIn } from "./scenarios";
+
+const NEW_VERSION = `
+	const widget = new ListWidget();
+	widget.addText("New version");
+	Script.setWidget(widget);
+`;
+
+test("display month and badge", async () => {
+	const phone = await badgedFor("1h20m");
+	const widget = await phone.addWidget("small");
+
+	expect(widget).toShow("73 %");
+	expect(widget).toShow("67h / 91h");
+	expect(widget).toShow("2:40:00");
+});
+
+test("circle widget follows its parameter", async () => {
+	const phone = await badgedFor("1h20m");
+	const badge = await phone.addWidget("accessoryCircular");
+	const month = await phone.addWidget("accessoryCircular", "month");
+
+	expect(badge).toShow("2:40:00");
+	expect(month).toShow("73 %");
+});
+
+test("badge expires after 4h", async () => {
+	const phone = await badgedFor("3h");
+	const widget = await phone.addWidget("small");
+	expect(widget).toShow("1:00:00");
+
+	await phone.wait("1h");
+	expect(widget).toShow("Inactive");
+});
+
+test("stay inactive after badge out", async () => {
+	const phone = await badgedFor("1h20m");
+	const widget = await phone.addWidget("small");
+
+	phone.badgeOut();
+	await widget.tap();
+	expect(widget).toShow("Inactive");
+});
+
+test("ask for login without session then login on tap", async () => {
+	const phone = new StudentPhone();
+	const widget = await phone.addWidget("small");
+	expect(widget).toShow("Login needed");
+
+	await widget.tap();
+	expect(widget).toShow("73 %");
+});
+
+test("keep session after login", async () => {
+	const phone = await signedIn();
+	await phone.openApp();
+	expect(phone.openedPages).toHaveLength(1);
+});
+
+test("tap loads the site only once", async () => {
+	const phone = await signedIn();
+	const widget = await phone.addWidget("small");
+	const { length } = phone.requests;
+
+	await widget.tap();
+	expect(phone.requests).toHaveLength(length + 1);
+});
+
+test("keep last data offline for 12h", async () => {
+	const phone = await signedIn();
+	const widget = await phone.addWidget("small");
+
+	phone.goOffline();
+	await phone.wait("12h");
+	expect(widget).toShow("73 %");
+
+	await phone.wait("1h");
+	expect(widget).toShow("Site unavailable");
+});
+
+test("accept month without target", async () => {
+	const phone = await signedIn();
+	phone.month = "Aucune présence requise pour ce mois-ci";
+	expect(await phone.addWidget("small")).toShow("No target");
+});
+
+test.each(["Unreadable month", "Unreadable badge"])("ask for update: %s", async (title) => {
+	const phone = await scenarios[title]();
+	expect(await phone.addWidget("small")).toShow("Update needed");
+});
+
+test("update itself when site has changed", async () => {
+	const phone = await scenarios["Unreadable month"]();
+	const widget = await phone.addWidget("small");
+
+	phone.release = NEW_VERSION;
+	await widget.tap();
+	await widget.tap();
+	expect(widget).toShow("New version");
+});
+
+test("keep script when nothing is released", async () => {
+	const phone = await scenarios["Unreadable month"]();
+	const widget = await phone.addWidget("small");
+
+	await widget.tap();
+	await widget.tap();
+	expect(widget).toShow("Update needed");
+});
+
+test("update itself once a day", async () => {
+	const phone = await signedIn();
+	const widget = await phone.addWidget("small");
+
+	phone.release = NEW_VERSION;
+	await phone.wait("23h");
+	await widget.tap();
+	expect(widget).toShow("73 %");
+
+	await phone.wait("2h");
+	await widget.tap();
+	expect(widget).toShow("New version");
+});

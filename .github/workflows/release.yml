@@ -1,0 +1,43 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun test
+      - run: bun run build
+
+      - name: Check if version is new
+        id: version
+        run: |
+          version=$(jq -r .version package.json)
+          gh release view "$version" || echo "new=$version" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Sign build
+        if: steps.version.outputs.new
+        uses: actions/attest@v4
+        with:
+          subject-path: dist/*
+
+      - name: Release
+        if: steps.version.outputs.new
+        run: gh release create "${{ steps.version.outputs.new }}" dist/* --target "$GITHUB_SHA" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

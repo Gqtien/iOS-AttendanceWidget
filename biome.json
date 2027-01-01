@@ -1,0 +1,71 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"files": {
+		"includes": ["src/**", "test/**", "widget.config.js"]
+	},
+	"formatter": {
+		"indentStyle": "tab",
+		"indentWidth": 4,
+		"lineWidth": 125
+	},
+	"linter": {
+		"rules": {
+			"preset": "recommended",
+			"correctness": {
+				"noUndeclaredVariables": "error"
+			}
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["src/**"],
+			"javascript": {
+				"globals": [
+					"args",
+					"config",
+					"Color",
+					"Device",
+					"DrawContext",
+					"FileManager",
+					"Font",
+					"Keychain",
+					"LinearGradient",
+					"ListWidget",
+					"module",
+					"Path",
+					"Point",
+					"Rect",
+					"Request",
+					"Script",
+					"SFSymbol",
+					"Size",
+					"URLScheme",
+					"WebView"
+				]
+			},
+			"linter": {
+				"rules": {
+					"correctness": {
+						"noNodejsModules": "error"
+					},
+					"style": {
+						"noRestrictedGlobals": {
+							"level": "error",
+							"options": {
+								"deniedGlobals": {
+									"fetch": "Missing from Scriptable, use Request.",
+									"setTimeout": "Missing from Scriptable.",
+									"setInterval": "Missing from Scriptable.",
+									"URL": "Missing from Scriptable.",
+									"URLSearchParams": "Missing from Scriptable.",
+									"Buffer": "Missing from Scriptable.",
+									"process": "Missing from Scriptable."
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	]
+}
