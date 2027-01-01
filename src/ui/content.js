@@ -1,3 +1,6 @@
+import { HOUR_MS } from "../settings";
+import { COLORS } from "./style";
+
 export function notice({ needsLogin, needsUpdate }) {
 	if (needsLogin) {
 		return {
@@ -43,6 +46,7 @@ export function monthStat(month) {
 
 	return {
 		percent,
+		color: percent >= 100 ? COLORS.good : COLORS.accent,
 		value: `${percent} %`,
 		caption,
 		detail: `${doneHours}h / ${targetHours}h`,
@@ -62,11 +66,12 @@ export function badgeStat(badge) {
 
 	const { expiresAt, validityMs } = badge;
 
-	const percent = ((expiresAt - Date.now()) / validityMs) * 100;
+	const timeLeft = expiresAt - Date.now();
 	const clock = new Date(expiresAt).toTimeString().slice(0, 5);
 
 	return {
-		percent,
+		percent: (timeLeft / validityMs) * 100,
+		color: timeLeft < HOUR_MS ? COLORS.warning : COLORS.good,
 		endsAt: expiresAt,
 		caption,
 		detail: `Until ${clock}`,

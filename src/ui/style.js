@@ -10,6 +10,8 @@ export const COLORS = {
 	muted: themed("#807F7B", "#90908E"),
 	track: themed("#CACAC8", "#4D4D4D"),
 	accent: new Color("#4075CD"),
+	good: new Color("#17A16A"),
+	warning: new Color("#DA6C0B"),
 	tapArea: new Color("#808080", 0.01),
 };
 

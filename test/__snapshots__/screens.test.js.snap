@@ -205,3 +205,24 @@ exports[`Unreadable badge: accessoryCircular 1`] = `
 [arrow.down]
 Update"
 `;
+
+exports[`Month done: small 1`] = `
+"[image]  0:00  m  [image]
+(100%)      (67%)
+101 %       2:40:00
+Monthly     Badge
+attendance  time left
+92h / 91h   Until 14:00"
+`;
+
+exports[`Month done: accessoryRectangular 1`] = `
+"(100%)   (67%)
+101 %    2:40:00
+Monthly  Badge"
+`;
+
+exports[`Month done: accessoryCircular 1`] = `
+"(67%)
+2:40:00
+Badge"
+`;

@@ -14,7 +14,7 @@ function pickStat([month, badge]) {
 
 function addCircle(body, stat) {
 	const size = RINGS.circle;
-	const ring = addRing(body, stat.percent, size);
+	const ring = addRing(body, stat, size);
 	const lines = ring.addStack();
 	lines.layoutVertically();
 	addValue(lines, stat, size);
