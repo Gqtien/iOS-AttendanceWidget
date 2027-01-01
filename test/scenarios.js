@@ -53,6 +53,7 @@ export default {
 	"Not logged in": () => new StudentPhone(),
 	Offline: offline,
 	"Site down": siteDown,
+	"Month done": () => withMonth("<span>92:10</span> <span>/</span> <span>91:00</span>"),
 	"No target": () => withMonth("No attendance required for this month"),
 	"Unreadable month": () => withMonth("67h15 / 91h00"),
 	"Unreadable badge": unreadableBadge,

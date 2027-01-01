@@ -58,10 +58,10 @@ export function addValue(stack, { symbol, endsAt, value }, size) {
 	}
 }
 
-export function addRing(stack, percent, size) {
+export function addRing(stack, { percent, color = COLORS.accent }, size) {
 	const ring = stack.addProgress(percent, {
 		style: "circular",
-		progressColor: COLORS.accent,
+		progressColor: color,
 		trackColor: COLORS.track,
 		thickness: size.thickness,
 	});
@@ -72,7 +72,7 @@ export function addRing(stack, percent, size) {
 
 export function addRingWithValue(stack, width, stat, size) {
 	const cell = addCell(stack, width, size.diameter);
-	const ring = addRing(cell, stat.percent, size);
+	const ring = addRing(cell, stat, size);
 	addValue(ring, stat, size);
 }
 
