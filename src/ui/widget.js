@@ -2,6 +2,7 @@ import { DASHBOARD_URL, REFRESH_MS } from "../settings";
 import { badgeStat, monthStat, notice } from "./content";
 import { circle } from "./layouts/circle";
 import { inline } from "./layouts/inline";
+import { large } from "./layouts/large";
 import { medium } from "./layouts/medium";
 import { rectangle } from "./layouts/rectangle";
 import { small } from "./layouts/small";
@@ -13,6 +14,7 @@ const LAYOUTS = {
 	accessoryRectangular: rectangle,
 	small,
 	medium,
+	large,
 };
 
 function background() {

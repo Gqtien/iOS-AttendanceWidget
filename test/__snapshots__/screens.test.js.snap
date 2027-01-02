@@ -17,6 +17,17 @@ Badge time left  Until 14:00  2:40:00
 (67%)"
 `;
 
+exports[`Active badge: large 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Until 14:00  2:40:00
+(67%)
+January  Goal 91h  10h ahead
+[image]
+Jan 1  Today  Jan 31"
+`;
+
 exports[`Active badge: accessoryRectangular 1`] = `
 "(73%)    (67%)
 73 %     2:40:00
@@ -49,6 +60,17 @@ Monthly attendance  67h / 91h  73 %
 (73%)
 Badge time left  Until 14:00  40:00
 (17%)"
+`;
+
+exports[`Less than 1h: large 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Until 14:00  40:00
+(17%)
+January  Goal 91h  10h ahead
+[image]
+Jan 1  Today  Jan 31"
 `;
 
 exports[`Less than 1h: accessoryRectangular 1`] = `
@@ -85,6 +107,17 @@ Badge time left  Inactive  [zzz]
 (0%)"
 `;
 
+exports[`No badge: large 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Inactive  [zzz]
+(0%)
+January  Goal 91h  10h ahead
+[image]
+Jan 1  Today  Jan 31"
+`;
+
 exports[`No badge: accessoryRectangular 1`] = `
 "(73%)    (0%)
 73 %     [zzz]
@@ -119,6 +152,17 @@ Badge time left  Inactive  [zzz]
 (0%)"
 `;
 
+exports[`Badge ended: large 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Inactive  [zzz]
+(0%)
+January  Goal 91h  10h ahead
+[image]
+Jan 1  Today  Jan 31"
+`;
+
 exports[`Badge ended: accessoryRectangular 1`] = `
 "(73%)    (0%)
 73 %     [zzz]
@@ -145,6 +189,14 @@ Tap to sign in"
 `;
 
 exports[`Not logged in: medium 1`] = `
+"[image]  [arrow.clockwise]
+(0%)
+[lock.fill]
+Login needed
+Tap to sign in"
+`;
+
+exports[`Not logged in: large 1`] = `
 "[image]  [arrow.clockwise]
 (0%)
 [lock.fill]
@@ -186,6 +238,17 @@ Badge time left  Until 14:00  40:00
 (17%)"
 `;
 
+exports[`Offline: large 1`] = `
+"[image]  2h  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Until 14:00  40:00
+(17%)
+January  Goal 91h  10h ahead
+[image]
+Jan 1  Today  Jan 31"
+`;
+
 exports[`Offline: accessoryRectangular 1`] = `
 "(73%)    (17%)
 73 %     40:00
@@ -219,6 +282,14 @@ Site unavailable
 Retrying soon"
 `;
 
+exports[`Site down: large 1`] = `
+"[image]  [arrow.clockwise]
+(0%)
+[wifi.slash]
+Site unavailable
+Retrying soon"
+`;
+
 exports[`Site down: accessoryRectangular 1`] = `
 "(0%)
 [wifi.slash]
@@ -239,23 +310,34 @@ Site unavailable"
 exports[`Month done: small 1`] = `
 "[image]  0:00  m  [arrow.clockwise]
 (100%)      (67%)
-101 %       2:40:00
+106 %       2:40:00
 Monthly     Badge
 attendance  time left
-92h / 91h   Until 14:00"
+67h / 63h   Until 14:00"
 `;
 
 exports[`Month done: medium 1`] = `
 "[image]  0:00  m  [arrow.clockwise]
-Monthly attendance  92h / 91h  101 %
+Monthly attendance  67h / 63h  106 %
 (100%)
 Badge time left  Until 14:00  2:40:00
 (67%)"
 `;
 
+exports[`Month done: large 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 63h  106 %
+(100%)
+Badge time left  Until 14:00  2:40:00
+(67%)
+January  Goal 63h  28h ahead
+[image]
+Jan 1  Today  Jan 31"
+`;
+
 exports[`Month done: accessoryRectangular 1`] = `
 "(100%)   (67%)
-101 %    2:40:00
+106 %    2:40:00
 Monthly  Badge"
 `;
 
@@ -285,6 +367,17 @@ Monthly attendance  No target  -
 (0%)
 Badge time left  Until 14:00  2:40:00
 (67%)"
+`;
+
+exports[`No target: large 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  No target  -
+(0%)
+Badge time left  Until 14:00  2:40:00
+(67%)
+January  No target  68h35
+[image]
+Jan 1  Today  Jan 31"
 `;
 
 exports[`No target: accessoryRectangular 1`] = `
@@ -320,6 +413,14 @@ Update needed
 Site has changed"
 `;
 
+exports[`Unreadable month: large 1`] = `
+"[image]  [arrow.clockwise]
+(0%)
+[arrow.down]
+Update needed
+Site has changed"
+`;
+
 exports[`Unreadable month: accessoryRectangular 1`] = `
 "(0%)
 [arrow.down]
@@ -346,6 +447,14 @@ Site has changed"
 `;
 
 exports[`Unreadable badge: medium 1`] = `
+"[image]  [arrow.clockwise]
+(0%)
+[arrow.down]
+Update needed
+Site has changed"
+`;
+
+exports[`Unreadable badge: large 1`] = `
 "[image]  [arrow.clockwise]
 (0%)
 [arrow.down]

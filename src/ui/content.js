@@ -1,6 +1,23 @@
 import { HOUR_MS } from "../settings";
 import { COLORS } from "./style";
 
+function formatHours(minutes) {
+	const hours = Math.floor(minutes / 60);
+	const rest = Math.floor(minutes % 60);
+	return `${hours}h${String(rest).padStart(2, "0")}`;
+}
+
+function formatGap(minutes) {
+	const hours = Math.trunc(minutes / 60);
+	if (hours > 0) {
+		return `${hours}h ahead`;
+	}
+	if (hours < 0) {
+		return `${-hours}h behind`;
+	}
+	return "On track";
+}
+
 export function notice({ needsLogin, needsUpdate }) {
 	if (needsLogin) {
 		return {
@@ -88,4 +105,40 @@ export function pickStat(month, badge) {
 		return badge;
 	}
 	return month;
+}
+
+export function chartStat({ month, days, updatedAt }) {
+	const now = new Date(updatedAt);
+	const today = now.getDate();
+	const monthName = now.toLocaleDateString("en", { month: "long" });
+	const shortName = now.toLocaleDateString("en", { month: "short" });
+
+	const targetMinutes = month?.targetMinutes ?? 0;
+	const dailyMinutes = targetMinutes / days.filter((day) => day.isWorkday).length;
+	const goal = [0];
+	const done = [0];
+	for (const day of days) {
+		const dayGoal = day.isWorkday ? dailyMinutes : 0;
+		goal.push(goal.at(-1) + dayGoal);
+		done.push(done.at(-1) + day.doneMinutes);
+	}
+
+	let detail = "No target";
+	let value = formatHours(done[today]);
+	if (month) {
+		const yesterdayGap = done[today - 1] - goal[today - 1];
+		const todayGap = done[today] - goal[today];
+		detail = `Goal ${Math.floor(targetMinutes / 60)}h`;
+		value = formatGap(Math.max(yesterdayGap, todayGap));
+	}
+
+	return {
+		caption: [monthName],
+		detail,
+		value,
+		dates: [`${shortName} 1`, `${shortName} ${days.length}`],
+		elapsedDays: today - 1 + now.getHours() / 24,
+		goal,
+		done: done.slice(0, today + 1),
+	};
 }

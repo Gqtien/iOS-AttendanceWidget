@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { DASHBOARD_URL } from "../src/settings";
+import { time } from "./january";
 import { StudentPhone } from "./phone";
 import scenarios, { badgedFor, signedIn } from "./scenarios";
 
@@ -166,4 +167,41 @@ test("inline widget follows its parameter", async () => {
 
 	await phone.wait("1h");
 	expect(badge).toShow("Inactive");
+});
+
+test("large widget compares month with goal", async () => {
+	const phone = await signedIn();
+	const widget = await phone.addWidget("large");
+	expect(widget).toShow("10h ahead");
+
+	phone.month = "<span>67:15</span> <span>/</span> <span>126:00</span>";
+	await widget.tap();
+	expect(widget).toShow("10h behind");
+});
+
+test("large widget works without history", async () => {
+	const phone = await signedIn();
+	phone.dashboard = () => `${phone.month} presences:[]`;
+	const widget = await phone.addWidget("large");
+
+	expect(widget).toShow("73 %");
+	expect(widget).not.toShow("January");
+});
+
+test.each([
+	["Jan 1", 1],
+	["Jan 1", 3],
+	["Jan 31", 29],
+	["Jan 31", 31],
+])("today takes the place of %s on day %i", async (date, day) => {
+	const phone = await signedIn(time(day, 10));
+	const widget = await phone.addWidget("large");
+
+	expect(widget).toShow("Today");
+	expect(widget).not.toShow(date);
+});
+
+test("on track before first workday", async () => {
+	const phone = await signedIn(time(1, 10));
+	expect(await phone.addWidget("large")).toShow("On track");
 });
