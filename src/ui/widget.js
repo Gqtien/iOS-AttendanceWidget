@@ -1,6 +1,7 @@
 import { DASHBOARD_URL, REFRESH_MS } from "../settings";
 import { badgeStat, monthStat, notice } from "./content";
 import { circle } from "./layouts/circle";
+import { medium } from "./layouts/medium";
 import { rectangle } from "./layouts/rectangle";
 import { small } from "./layouts/small";
 import { COLORS } from "./style";
@@ -10,6 +11,7 @@ const LAYOUTS = {
 	accessoryInline: rectangle,
 	accessoryRectangular: rectangle,
 	small,
+	medium,
 };
 
 function background() {
@@ -30,7 +32,7 @@ function addCentered(stack) {
 	return child;
 }
 
-function addBody(widget, needsLogin) {
+function addBody(widget, layout, needsLogin) {
 	const button = widget.addStack();
 	if (!needsLogin) {
 		button.setAction("Refresh", { id: "refresh" });
@@ -40,7 +42,7 @@ function addBody(widget, needsLogin) {
 	area.layoutVertically();
 	area.backgroundColor = COLORS.tapArea;
 
-	const row = addCentered(area);
+	const row = layout.fillsHeight ? area.addStack() : addCentered(area);
 	const body = addCentered(row);
 	body.layoutVertically();
 	return body;
@@ -60,7 +62,7 @@ export function buildWidget(data) {
 	widget.refreshAfterDate = new Date(Math.min(now + REFRESH_MS, badge?.expiresAt ?? Infinity));
 
 	const layout = LAYOUTS[config.widgetFamily] ?? small;
-	const body = addBody(widget, data.needsLogin);
+	const body = addBody(widget, layout, data.needsLogin);
 	if (data.updatedAt) {
 		const stats = [monthStat(data.month), badgeStat(badge)];
 		layout.addStats(body, stats, data);

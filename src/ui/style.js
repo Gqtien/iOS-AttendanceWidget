@@ -19,17 +19,37 @@ export const FONTS = {
 	text: Font.mediumRoundedSystemFont(11.5),
 	label: Font.mediumRoundedSystemFont(9),
 	title: Font.semiboldRoundedSystemFont(13),
+	value: Font.boldRoundedSystemFont(13),
 	age: new Font("HelveticaNeue-Medium", 11.5),
 };
 
 const LARGEST_IPHONE_WIDTH = 440;
+const { width, height } = Device.screenSize();
+const screenWidth = Math.min(width, height);
 const isPad = Device.isPad();
-const isDuo = !isPad && Device.screenSize().width > LARGEST_IPHONE_WIDTH;
+const isDuo = !isPad && screenWidth > LARGEST_IPHONE_WIDTH;
 
 const SMALLEST_WIDGET = isPad ? 141 : 148;
 const MARGIN = 8;
 export const SMALL_WIDTH = SMALLEST_WIDGET - 2 * MARGIN;
 export const COLUMN_WIDTH = SMALL_WIDTH / 2;
+
+function wideWidgetWidth() {
+	if (screenWidth >= 1024) {
+		return 378;
+	}
+	if (screenWidth >= 820) {
+		return 342;
+	}
+	if (isPad || isDuo) {
+		return 305;
+	}
+	return Math.min(screenWidth, 420) - 54;
+}
+
+const WIDE_MARGIN = 14;
+export const WIDE_WIDTH = wideWidgetWidth() - 2 * WIDE_MARGIN;
+
 export const LINE_HEIGHT = 16;
 export const GAPS = isPad ? { top: 4, bottom: 3 } : { top: 10, bottom: 7 };
 

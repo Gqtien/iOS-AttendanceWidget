@@ -9,6 +9,14 @@ attendance  time left
 67h / 91h   Until 14:00"
 `;
 
+exports[`Active badge: medium 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Until 14:00  2:40:00
+(67%)"
+`;
+
 exports[`Active badge: accessoryRectangular 1`] = `
 "(73%)    (67%)
 73 %     2:40:00
@@ -28,6 +36,14 @@ exports[`Less than 1h: small 1`] = `
 Monthly     Badge
 attendance  time left
 67h / 91h   Until 14:00"
+`;
+
+exports[`Less than 1h: medium 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Until 14:00  40:00
+(17%)"
 `;
 
 exports[`Less than 1h: accessoryRectangular 1`] = `
@@ -51,6 +67,14 @@ attendance  time left
 67h / 91h   Inactive"
 `;
 
+exports[`No badge: medium 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Inactive  [zzz]
+(0%)"
+`;
+
 exports[`No badge: accessoryRectangular 1`] = `
 "(73%)    (0%)
 73 %     [zzz]
@@ -72,6 +96,14 @@ attendance  time left
 67h / 91h   Inactive"
 `;
 
+exports[`Badge ended: medium 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Inactive  [zzz]
+(0%)"
+`;
+
 exports[`Badge ended: accessoryRectangular 1`] = `
 "(73%)    (0%)
 73 %     [zzz]
@@ -85,6 +117,14 @@ Monthly"
 `;
 
 exports[`Not logged in: small 1`] = `
+"[image]  [arrow.clockwise]
+(0%)
+[lock.fill]
+Login needed
+Tap to sign in"
+`;
+
+exports[`Not logged in: medium 1`] = `
 "[image]  [arrow.clockwise]
 (0%)
 [lock.fill]
@@ -113,6 +153,14 @@ attendance  time left
 67h / 91h   Until 14:00"
 `;
 
+exports[`Offline: medium 1`] = `
+"[image]  2h  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Until 14:00  40:00
+(17%)"
+`;
+
 exports[`Offline: accessoryRectangular 1`] = `
 "(73%)    (17%)
 73 %     40:00
@@ -126,6 +174,14 @@ Badge"
 `;
 
 exports[`Site down: small 1`] = `
+"[image]  [arrow.clockwise]
+(0%)
+[wifi.slash]
+Site unavailable
+Retrying soon"
+`;
+
+exports[`Site down: medium 1`] = `
 "[image]  [arrow.clockwise]
 (0%)
 [wifi.slash]
@@ -154,6 +210,14 @@ attendance  time left
 92h / 91h   Until 14:00"
 `;
 
+exports[`Month done: medium 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  92h / 91h  101 %
+(100%)
+Badge time left  Until 14:00  2:40:00
+(67%)"
+`;
+
 exports[`Month done: accessoryRectangular 1`] = `
 "(100%)   (67%)
 101 %    2:40:00
@@ -173,6 +237,14 @@ exports[`No target: small 1`] = `
 Monthly     Badge
 attendance  time left
 No target   Until 14:00"
+`;
+
+exports[`No target: medium 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  No target  -
+(0%)
+Badge time left  Until 14:00  2:40:00
+(67%)"
 `;
 
 exports[`No target: accessoryRectangular 1`] = `
@@ -195,6 +267,14 @@ Update needed
 Site has changed"
 `;
 
+exports[`Unreadable month: medium 1`] = `
+"[image]  [arrow.clockwise]
+(0%)
+[arrow.down]
+Update needed
+Site has changed"
+`;
+
 exports[`Unreadable month: accessoryRectangular 1`] = `
 "(0%)
 [arrow.down]
@@ -208,6 +288,14 @@ Update"
 `;
 
 exports[`Unreadable badge: small 1`] = `
+"[image]  [arrow.clockwise]
+(0%)
+[arrow.down]
+Update needed
+Site has changed"
+`;
+
+exports[`Unreadable badge: medium 1`] = `
 "[image]  [arrow.clockwise]
 (0%)
 [arrow.down]
