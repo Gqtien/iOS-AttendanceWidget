@@ -1,22 +1,25 @@
 import { Phone, redirect } from "scriptable-kit";
-import { DASHBOARD_URL, HOUR_MS, SCRIPT_URL, SESSION_COOKIE, SITE } from "../src/settings";
+import { DASHBOARD_URL, HOUR_MS, SCRIPT_URL, SITE } from "../src/settings";
 
 const LOGIN_URL = `${SITE}/api/auth`;
 const CALLBACK_URL = `${SITE}/api/auth/callback`;
 const INTRA_URL = "https://api.intra.42.fr/oauth/authorize";
-const INTRA_PAGE = `<meta name="viewport" content="width=device-width"><a href="${CALLBACK_URL}">Sign in</a>`;
+const SIGN_IN_URL = "https://signin.intra.42.fr/users/sign_in";
+const SIGN_IN_PAGE = `<meta name="viewport" content="width=device-width"><a href="${CALLBACK_URL}">Sign in</a>`;
 
 export class StudentPhone extends Phone {
 	month = "<span>67:15</span> <span>/</span> <span>91:00</span>";
 	presence = "";
 	release = new Response(null, { status: 404 });
+	isSignedIn = false;
 
 	constructor() {
 		super({
 			site: {
 				[LOGIN_URL]: redirect(INTRA_URL),
-				[INTRA_URL]: INTRA_PAGE,
-				[CALLBACK_URL]: redirect("/me", { [SESSION_COOKIE]: "test" }),
+				[INTRA_URL]: (request) => this.intra(request),
+				[SIGN_IN_URL]: SIGN_IN_PAGE,
+				[CALLBACK_URL]: () => this.openSession(),
 				[DASHBOARD_URL]: (request) => this.dashboard(request),
 				[SCRIPT_URL]: () => this.release,
 			},
@@ -24,8 +27,21 @@ export class StudentPhone extends Phone {
 		});
 	}
 
+	intra({ cookies }) {
+		if (this.isSignedIn && cookies.intra) {
+			return redirect(CALLBACK_URL, cookies);
+		}
+		return redirect(SIGN_IN_URL, { intra: "test" });
+	}
+
+	openSession() {
+		this.isSignedIn = true;
+		return redirect("/me", { sessionEnd: this.now.getTime() + 24 * HOUR_MS });
+	}
+
 	dashboard({ cookies }) {
-		if (!cookies[SESSION_COOKIE]) {
+		const { sessionEnd = 0 } = cookies;
+		if (this.now.getTime() > sessionEnd) {
 			return redirect("/");
 		}
 		return `${this.month} presences:[${this.presence}]`;

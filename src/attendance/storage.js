@@ -1,32 +1,23 @@
-import { CACHE_FILE, CACHE_TTL_MS, SESSION_COOKIE, SESSION_KEY } from "../settings";
+import { CACHE_FILE, CACHE_TTL_MS } from "../settings";
 
 const fm = FileManager.local();
 const scriptFm = fm.isFileStoredIniCloud(module.filename) ? FileManager.iCloud() : fm;
 const cachePath = fm.joinPath(fm.cacheDirectory(), CACHE_FILE);
 
-export function hasSession() {
-	return SESSION_COOKIE in readCookies();
+function siteOf(url) {
+	return url.split("/", 3).join("/");
 }
 
-export function readCookies() {
-	if (Keychain.contains(SESSION_KEY)) {
-		return JSON.parse(Keychain.get(SESSION_KEY));
+export function readCookies(url) {
+	const site = siteOf(url);
+	if (Keychain.contains(site)) {
+		return Keychain.get(site);
 	}
-	return {};
+	return null;
 }
 
-export function saveCookies(cookies) {
-	const current = readCookies();
-	for (const { name, value } of cookies) {
-		current[name] = value;
-	}
-	Keychain.set(SESSION_KEY, JSON.stringify(current));
-}
-
-export function clearCookies() {
-	if (Keychain.contains(SESSION_KEY)) {
-		Keychain.remove(SESSION_KEY);
-	}
+export function saveCookies(url, cookies) {
+	Keychain.set(siteOf(url), cookies);
 }
 
 export function readCache() {

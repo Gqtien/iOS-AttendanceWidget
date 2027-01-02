@@ -123,3 +123,12 @@ test("update itself once a day", async () => {
 	await widget.tap();
 	expect(widget).toShow("New version");
 });
+
+test("login again alone when session ends", async () => {
+	const phone = await signedIn();
+	const widget = await phone.addWidget("small");
+
+	await phone.wait("25h");
+	expect(widget).toShow("73 %");
+	expect(phone.openedPages).toHaveLength(1);
+});
