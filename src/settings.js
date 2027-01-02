@@ -1,8 +1,6 @@
 export const SITE = "https://attendance.42lyon.fr";
 export const DASHBOARD_URL = `${SITE}/me`;
 export const SCRIPT_URL = "https://github.com/Gqtien/iOS-AttendanceWidget/releases/latest/download/AttendanceWidget.js";
-export const SESSION_COOKIE = "attendance-session";
-export const SESSION_KEY = "42attendance.session";
 export const CACHE_FILE = "42attendance.json";
 
 const MINUTE_MS = 60 * 1000;
