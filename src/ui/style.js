@@ -28,8 +28,8 @@ const isDuo = !isPad && Device.screenSize().width > LARGEST_IPHONE_WIDTH;
 
 const SMALLEST_WIDGET = isPad ? 141 : 148;
 const MARGIN = 8;
-export const CONTENT_WIDTH = SMALLEST_WIDGET - 2 * MARGIN;
-export const COLUMN_WIDTH = CONTENT_WIDTH / 2;
+export const SMALL_WIDTH = SMALLEST_WIDGET - 2 * MARGIN;
+export const COLUMN_WIDTH = SMALL_WIDTH / 2;
 export const LINE_HEIGHT = 16;
 export const GAPS = isPad ? { top: 4, bottom: 3 } : { top: 10, bottom: 7 };
 

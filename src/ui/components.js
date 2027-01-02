@@ -1,6 +1,8 @@
 import { HOUR_MS } from "../settings";
 import { COLORS, COLUMN_WIDTH, FONTS, LINE_HEIGHT } from "./style";
 
+const ALWAYS_ON_LINES = 3;
+
 function styleText(element, color, font) {
 	element.textColor = color;
 	element.font = font;
@@ -46,8 +48,7 @@ function addCountdown(stack, endsAt, size) {
 	const font = showsHours ? size.longValueFont : size.valueFont;
 	const countdown = addTimer(stack, endsAt, COLORS.strong, font);
 	countdown.centerAlignText();
-	// always-on display writes it in words so it needs more lines
-	countdown.lineLimit = 3;
+	countdown.lineLimit = ALWAYS_ON_LINES;
 }
 
 export function addValue(stack, { symbol, color = COLORS.accent, endsAt, value }, size) {
@@ -79,8 +80,8 @@ export function addRingWithValue(stack, width, stat, size) {
 	addValue(ring, stat, size);
 }
 
-export function addColumn(row, stat, size) {
-	const column = row.addStack();
+export function addStatRing(stack, stat, size) {
+	const column = stack.addStack();
 	column.layoutVertically();
 	addRingWithValue(column, COLUMN_WIDTH, stat, size);
 	column.addSpacer(size.gap);

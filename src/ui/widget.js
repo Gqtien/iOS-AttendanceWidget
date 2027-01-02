@@ -5,6 +5,13 @@ import { rectangle } from "./layouts/rectangle";
 import { small } from "./layouts/small";
 import { COLORS } from "./style";
 
+const LAYOUTS = {
+	accessoryCircular: circle,
+	accessoryInline: rectangle,
+	accessoryRectangular: rectangle,
+	small,
+};
+
 function background() {
 	const gradient = new LinearGradient();
 	gradient.colors = [COLORS.backgroundTop, COLORS.backgroundBottom];
@@ -23,7 +30,12 @@ function addCentered(stack) {
 	return child;
 }
 
-function addBody(button) {
+function addBody(widget, needsLogin) {
+	const button = widget.addStack();
+	if (!needsLogin) {
+		button.setAction("Refresh", { id: "refresh" });
+	}
+
 	const area = button.addStack();
 	area.layoutVertically();
 	area.backgroundColor = COLORS.tapArea;
@@ -47,21 +59,11 @@ export function buildWidget(data) {
 	widget.url = data.needsLogin ? URLScheme.forRunningScript() : DASHBOARD_URL;
 	widget.refreshAfterDate = new Date(Math.min(now + REFRESH_MS, badge?.expiresAt ?? Infinity));
 
-	const button = widget.addStack();
-	if (!data.needsLogin) {
-		button.setAction("Refresh", { id: "refresh" });
-	}
-
-	const layouts = {
-		accessoryCircular: circle,
-		accessoryInline: rectangle,
-		accessoryRectangular: rectangle,
-	};
-	const layout = layouts[config.widgetFamily] ?? small;
-	const body = addBody(button);
+	const layout = LAYOUTS[config.widgetFamily] ?? small;
+	const body = addBody(widget, data.needsLogin);
 	if (data.updatedAt) {
 		const stats = [monthStat(data.month), badgeStat(badge)];
-		layout.addStats(body, stats, data.updatedAt);
+		layout.addStats(body, stats, data);
 	} else {
 		layout.addNotice(body, notice(data));
 	}
