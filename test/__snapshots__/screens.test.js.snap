@@ -1,7 +1,7 @@
 // Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
 exports[`Active badge: small 1`] = `
-"[image]  0:00  m  [image]
+"[image]  0:00  m  [arrow.clockwise]
 (73%)       (67%)
 73 %        2:40:00
 Monthly     Badge
@@ -22,7 +22,7 @@ Badge"
 `;
 
 exports[`Less than 1h: small 1`] = `
-"[image]  0:00  m  [image]
+"[image]  0:00  m  [arrow.clockwise]
 (73%)       (17%)
 73 %        40:00
 Monthly     Badge
@@ -43,9 +43,9 @@ Badge"
 `;
 
 exports[`No badge: small 1`] = `
-"[image]  0:00  m  [image]
+"[image]  0:00  m  [arrow.clockwise]
 (73%)       (0%)
-73 %        ✖
+73 %        [zzz]
 Monthly     Badge
 attendance  time left
 67h / 91h   Inactive"
@@ -53,7 +53,7 @@ attendance  time left
 
 exports[`No badge: accessoryRectangular 1`] = `
 "(73%)    (0%)
-73 %     ✖
+73 %     [zzz]
 Monthly  Badge"
 `;
 
@@ -64,9 +64,9 @@ Monthly"
 `;
 
 exports[`Badge ended: small 1`] = `
-"[image]  0:00  m  [image]
+"[image]  0:00  m  [arrow.clockwise]
 (73%)       (0%)
-73 %        ✖
+73 %        [zzz]
 Monthly     Badge
 attendance  time left
 67h / 91h   Inactive"
@@ -74,7 +74,7 @@ attendance  time left
 
 exports[`Badge ended: accessoryRectangular 1`] = `
 "(73%)    (0%)
-73 %     ✖
+73 %     [zzz]
 Monthly  Badge"
 `;
 
@@ -85,7 +85,7 @@ Monthly"
 `;
 
 exports[`Not logged in: small 1`] = `
-"[image]  [image]
+"[image]  [arrow.clockwise]
 (0%)
 [lock.fill]
 Login needed
@@ -105,7 +105,7 @@ Login"
 `;
 
 exports[`Offline: small 1`] = `
-"[image]  2h  [image]
+"[image]  2h  [arrow.clockwise]
 (73%)       (17%)
 73 %        40:00
 Monthly     Badge
@@ -126,7 +126,7 @@ Badge"
 `;
 
 exports[`Site down: small 1`] = `
-"[image]  [image]
+"[image]  [arrow.clockwise]
 (0%)
 [wifi.slash]
 Site unavailable
@@ -145,8 +145,29 @@ exports[`Site down: accessoryCircular 1`] = `
 Offline"
 `;
 
+exports[`Month done: small 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+(100%)      (67%)
+101 %       2:40:00
+Monthly     Badge
+attendance  time left
+92h / 91h   Until 14:00"
+`;
+
+exports[`Month done: accessoryRectangular 1`] = `
+"(100%)   (67%)
+101 %    2:40:00
+Monthly  Badge"
+`;
+
+exports[`Month done: accessoryCircular 1`] = `
+"(67%)
+2:40:00
+Badge"
+`;
+
 exports[`No target: small 1`] = `
-"[image]  0:00  m  [image]
+"[image]  0:00  m  [arrow.clockwise]
 (0%)        (67%)
 -           2:40:00
 Monthly     Badge
@@ -167,7 +188,7 @@ Badge"
 `;
 
 exports[`Unreadable month: small 1`] = `
-"[image]  [image]
+"[image]  [arrow.clockwise]
 (0%)
 [arrow.down]
 Update needed
@@ -187,7 +208,7 @@ Update"
 `;
 
 exports[`Unreadable badge: small 1`] = `
-"[image]  [image]
+"[image]  [arrow.clockwise]
 (0%)
 [arrow.down]
 Update needed
@@ -204,25 +225,4 @@ exports[`Unreadable badge: accessoryCircular 1`] = `
 "(0%)
 [arrow.down]
 Update"
-`;
-
-exports[`Month done: small 1`] = `
-"[image]  0:00  m  [image]
-(100%)      (67%)
-101 %       2:40:00
-Monthly     Badge
-attendance  time left
-92h / 91h   Until 14:00"
-`;
-
-exports[`Month done: accessoryRectangular 1`] = `
-"(100%)   (67%)
-101 %    2:40:00
-Monthly  Badge"
-`;
-
-exports[`Month done: accessoryCircular 1`] = `
-"(67%)
-2:40:00
-Badge"
 `;

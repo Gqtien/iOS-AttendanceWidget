@@ -58,7 +58,8 @@ export function badgeStat(badge) {
 	if (!badge) {
 		return {
 			percent: 0,
-			value: "✖",
+			symbol: "zzz",
+			color: COLORS.strong,
 			caption,
 			detail: "Inactive",
 		};
