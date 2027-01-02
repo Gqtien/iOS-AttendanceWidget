@@ -1,9 +1,25 @@
 import { DASHBOARD_URL, REFRESH_MS } from "../settings";
 import { badgeStat, monthStat, notice } from "./content";
 import { circle } from "./layouts/circle";
+import { inline } from "./layouts/inline";
+import { landscape } from "./layouts/landscape";
+import { large } from "./layouts/large";
+import { medium } from "./layouts/medium";
+import { portrait } from "./layouts/portrait";
 import { rectangle } from "./layouts/rectangle";
 import { small } from "./layouts/small";
 import { COLORS } from "./style";
+
+const LAYOUTS = {
+	accessoryCircular: circle,
+	accessoryInline: inline,
+	accessoryRectangular: rectangle,
+	small,
+	medium,
+	large,
+	extraLarge: landscape,
+	extraLargePortrait: portrait,
+};
 
 function background() {
 	const gradient = new LinearGradient();
@@ -23,12 +39,21 @@ function addCentered(stack) {
 	return child;
 }
 
-function addBody(button) {
+function addBody(widget, layout, needsLogin) {
+	if (layout === inline) {
+		return widget;
+	}
+
+	const button = widget.addStack();
+	if (!needsLogin) {
+		button.setAction("Refresh", { id: "refresh" });
+	}
+
 	const area = button.addStack();
 	area.layoutVertically();
 	area.backgroundColor = COLORS.tapArea;
 
-	const row = addCentered(area);
+	const row = layout.fillsHeight ? area.addStack() : addCentered(area);
 	const body = addCentered(row);
 	body.layoutVertically();
 	return body;
@@ -47,21 +72,11 @@ export function buildWidget(data) {
 	widget.url = data.needsLogin ? URLScheme.forRunningScript() : DASHBOARD_URL;
 	widget.refreshAfterDate = new Date(Math.min(now + REFRESH_MS, badge?.expiresAt ?? Infinity));
 
-	const button = widget.addStack();
-	if (!data.needsLogin) {
-		button.setAction("Refresh", { id: "refresh" });
-	}
-
-	const layouts = {
-		accessoryCircular: circle,
-		accessoryInline: rectangle,
-		accessoryRectangular: rectangle,
-	};
-	const layout = layouts[config.widgetFamily] ?? small;
-	const body = addBody(button);
+	const layout = LAYOUTS[config.widgetFamily] ?? small;
+	const body = addBody(widget, layout, data.needsLogin);
 	if (data.updatedAt) {
 		const stats = [monthStat(data.month), badgeStat(badge)];
-		layout.addStats(body, stats, data.updatedAt);
+		layout.addStats(body, stats, data);
 	} else {
 		layout.addNotice(body, notice(data));
 	}

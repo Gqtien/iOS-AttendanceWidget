@@ -1,6 +1,6 @@
 import { DASHBOARD_URL, SITE } from "../settings";
 import { signIn } from "./login";
-import { isReadable, parseBadge, parseMonth } from "./parse";
+import { isReadable, parseBadge, parseDays, parseMonth } from "./parse";
 import { send } from "./request";
 import { readCache, readCookies, saveCache } from "./storage";
 
@@ -37,6 +37,7 @@ export async function load() {
 		const data = {
 			month: parseMonth(body),
 			badge: parseBadge(body),
+			days: parseDays(body),
 			updatedAt: Date.now(),
 		};
 		saveCache(data);

@@ -1,5 +1,7 @@
 import { HOUR_MS } from "../settings";
-import { COLORS, COLUMN_WIDTH, FONTS, LINE_HEIGHT } from "./style";
+import { COLORS, COLUMN_WIDTH, FONTS, LINE_HEIGHT, WIDE_WIDTH } from "./style";
+
+const ALWAYS_ON_LINES = 3;
 
 function styleText(element, color, font) {
 	element.textColor = color;
@@ -46,8 +48,7 @@ function addCountdown(stack, endsAt, size) {
 	const font = showsHours ? size.longValueFont : size.valueFont;
 	const countdown = addTimer(stack, endsAt, COLORS.strong, font);
 	countdown.centerAlignText();
-	// always-on display writes it in words so it needs more lines
-	countdown.lineLimit = 3;
+	countdown.lineLimit = ALWAYS_ON_LINES;
 }
 
 export function addValue(stack, { symbol, color = COLORS.accent, endsAt, value }, size) {
@@ -79,11 +80,44 @@ export function addRingWithValue(stack, width, stat, size) {
 	addValue(ring, stat, size);
 }
 
-export function addColumn(row, stat, size) {
-	const column = row.addStack();
+export function addStatRing(stack, stat, size) {
+	const column = stack.addStack();
 	column.layoutVertically();
 	addRingWithValue(column, COLUMN_WIDTH, stat, size);
 	column.addSpacer(size.gap);
 	addLine(column, COLUMN_WIDTH, stat.caption[0], COLORS.label);
 	return column;
+}
+
+export function addBar(stack, { percent, color = COLORS.accent }, width, thickness) {
+	const bar = stack.addProgress(percent, {
+		style: "linear",
+		progressColor: color,
+		trackColor: COLORS.track,
+		thickness,
+	});
+	bar.size = new Size(width, thickness);
+}
+
+export function addStatLine(stack, { caption, detail, symbol, color, endsAt, value }) {
+	const line = addCell(stack, WIDE_WIDTH, LINE_HEIGHT);
+	addText(line, caption.join(" "), COLORS.label, FONTS.text);
+	line.addSpacer(6);
+	addText(line, detail, COLORS.muted, FONTS.text);
+	line.addSpacer();
+
+	if (symbol) {
+		addSymbol(line, symbol, color, 15);
+	} else if (endsAt) {
+		const countdown = addCell(line, 62, LINE_HEIGHT);
+		addTimer(countdown, endsAt, COLORS.strong, FONTS.value).rightAlignText();
+	} else {
+		addText(line, value, COLORS.strong, FONTS.value);
+	}
+}
+
+export function addStatBar(stack, stat) {
+	addStatLine(stack, stat);
+	stack.addSpacer(6);
+	addBar(stack, stat, WIDE_WIDTH, 8);
 }

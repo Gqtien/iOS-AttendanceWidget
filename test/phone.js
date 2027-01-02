@@ -1,5 +1,6 @@
 import { Phone, redirect } from "scriptable-kit";
 import { DASHBOARD_URL, HOUR_MS, SCRIPT_URL, SITE } from "../src/settings";
+import { january, openPresence, PRESENCES, time } from "./january";
 
 const LOGIN_URL = `${SITE}/api/auth`;
 const CALLBACK_URL = `${SITE}/api/auth/callback`;
@@ -13,8 +14,9 @@ export class StudentPhone extends Phone {
 	release = new Response(null, { status: 404 });
 	isSignedIn = false;
 
-	constructor() {
+	constructor(now = time(21, 10)) {
 		super({
+			now: new Date(now),
 			site: {
 				[LOGIN_URL]: redirect(INTRA_URL),
 				[INTRA_URL]: (request) => this.intra(request),
@@ -44,11 +46,12 @@ export class StudentPhone extends Phone {
 		if (this.now.getTime() > sessionEnd) {
 			return redirect("/");
 		}
-		return `${this.month} presences:[${this.presence}]`;
+		const history = january({ presences: [...PRESENCES, this.presence] });
+		return `${this.month} presences:[${this.presence}] ${history}`;
 	}
 
 	badgeIn() {
-		this.presence = `{savedAt:new Date(${this.now.getTime()}),endAt:null,pings:[{ttlMs:${4 * HOUR_MS}}]}`;
+		this.presence = openPresence(this.now.getTime());
 	}
 
 	badgeOut() {
