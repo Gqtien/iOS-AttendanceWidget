@@ -1,6 +1,7 @@
 import { CACHE_FILE, CACHE_TTL_MS, SESSION_COOKIE, SESSION_KEY } from "../settings";
 
-const fm = FileManager.local().isFileStoredIniCloud(module.filename) ? FileManager.iCloud() : FileManager.local();
+const fm = FileManager.local();
+const scriptFm = fm.isFileStoredIniCloud(module.filename) ? FileManager.iCloud() : fm;
 const cachePath = fm.joinPath(fm.cacheDirectory(), CACHE_FILE);
 
 export function hasSession() {
@@ -46,9 +47,9 @@ export function saveCache(data) {
 }
 
 export function saveScript(script) {
-	fm.writeString(module.filename, script);
+	scriptFm.writeString(module.filename, script);
 }
 
 export function scriptAge() {
-	return Date.now() - fm.modificationDate(module.filename);
+	return Date.now() - scriptFm.modificationDate(module.filename);
 }
