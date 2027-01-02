@@ -7,6 +7,14 @@ export default {
 	entry: "./src/main.js",
 	color: "gray",
 	glyph: "user-clock",
-	families: ["small", "medium", "large", "accessoryRectangular", "accessoryCircular", "accessoryInline"],
+	families: [
+		"small",
+		"medium",
+		"large",
+		"extraLargePortrait",
+		"accessoryRectangular",
+		"accessoryCircular",
+		"accessoryInline",
+	],
 	scenarios,
 };

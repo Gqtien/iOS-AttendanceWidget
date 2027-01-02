@@ -205,3 +205,17 @@ test("on track before first workday", async () => {
 	const phone = await signedIn(time(1, 10));
 	expect(await phone.addWidget("large")).toShow("On track");
 });
+
+test("need is shared between workdays left", async () => {
+	const phone = await signedIn(time(29, 10));
+	const widget = await phone.addWidget("extraLargePortrait");
+	expect(widget).toShow("Need 11h53 a day");
+
+	await phone.wait("24h");
+	expect(widget).toShow("23h45 left");
+});
+
+test("week goes from monday to sunday", async () => {
+	const phone = await signedIn(time(11, 10));
+	expect(await phone.addWidget("extraLargePortrait")).toShow("27h15");
+});

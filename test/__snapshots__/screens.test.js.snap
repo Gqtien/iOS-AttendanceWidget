@@ -28,6 +28,25 @@ January  Goal 91h  10h ahead
 Jan 1  Today  Jan 31"
 `;
 
+exports[`Active badge: extraLargePortrait 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Until 14:00  2:40:00
+(67%)
+This week  Need 2h59 a day  13h20
+Mon  (100%)  7h00
+Tue  (71%)  5h00
+Wed  (19%)  1h20
+Thu  (0%)  -
+Fri  (0%)  -
+Sat  (0%)  -
+Sun  (0%)  -
+January  Goal 91h  10h ahead
+[image]
+Jan 1  Today  Jan 31"
+`;
+
 exports[`Active badge: accessoryRectangular 1`] = `
 "(73%)    (67%)
 73 %     2:40:00
@@ -68,6 +87,25 @@ Monthly attendance  67h / 91h  73 %
 (73%)
 Badge time left  Until 14:00  40:00
 (17%)
+January  Goal 91h  10h ahead
+[image]
+Jan 1  Today  Jan 31"
+`;
+
+exports[`Less than 1h: extraLargePortrait 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Until 14:00  40:00
+(17%)
+This week  Need 2h59 a day  15h20
+Mon  (100%)  7h00
+Tue  (71%)  5h00
+Wed  (48%)  3h20
+Thu  (0%)  -
+Fri  (0%)  -
+Sat  (0%)  -
+Sun  (0%)  -
 January  Goal 91h  10h ahead
 [image]
 Jan 1  Today  Jan 31"
@@ -118,6 +156,25 @@ January  Goal 91h  10h ahead
 Jan 1  Today  Jan 31"
 `;
 
+exports[`No badge: extraLargePortrait 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Inactive  [zzz]
+(0%)
+This week  Need 2h59 a day  12h00
+Mon  (100%)  7h00
+Tue  (71%)  5h00
+Wed  (0%)  0h00
+Thu  (0%)  -
+Fri  (0%)  -
+Sat  (0%)  -
+Sun  (0%)  -
+January  Goal 91h  10h ahead
+[image]
+Jan 1  Today  Jan 31"
+`;
+
 exports[`No badge: accessoryRectangular 1`] = `
 "(73%)    (0%)
 73 %     [zzz]
@@ -163,6 +220,25 @@ January  Goal 91h  10h ahead
 Jan 1  Today  Jan 31"
 `;
 
+exports[`Badge ended: extraLargePortrait 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Inactive  [zzz]
+(0%)
+This week  Need 2h59 a day  13h20
+Mon  (100%)  7h00
+Tue  (71%)  5h00
+Wed  (19%)  1h20
+Thu  (0%)  -
+Fri  (0%)  -
+Sat  (0%)  -
+Sun  (0%)  -
+January  Goal 91h  10h ahead
+[image]
+Jan 1  Today  Jan 31"
+`;
+
 exports[`Badge ended: accessoryRectangular 1`] = `
 "(73%)    (0%)
 73 %     [zzz]
@@ -197,6 +273,14 @@ Tap to sign in"
 `;
 
 exports[`Not logged in: large 1`] = `
+"[image]  [arrow.clockwise]
+(0%)
+[lock.fill]
+Login needed
+Tap to sign in"
+`;
+
+exports[`Not logged in: extraLargePortrait 1`] = `
 "[image]  [arrow.clockwise]
 (0%)
 [lock.fill]
@@ -249,6 +333,25 @@ January  Goal 91h  10h ahead
 Jan 1  Today  Jan 31"
 `;
 
+exports[`Offline: extraLargePortrait 1`] = `
+"[image]  2h  [arrow.clockwise]
+Monthly attendance  67h / 91h  73 %
+(73%)
+Badge time left  Until 14:00  40:00
+(17%)
+This week  Need 2h59 a day  13h20
+Mon  (100%)  7h00
+Tue  (71%)  5h00
+Wed  (19%)  1h20
+Thu  (0%)  -
+Fri  (0%)  -
+Sat  (0%)  -
+Sun  (0%)  -
+January  Goal 91h  10h ahead
+[image]
+Jan 1  Today  Jan 31"
+`;
+
 exports[`Offline: accessoryRectangular 1`] = `
 "(73%)    (17%)
 73 %     40:00
@@ -283,6 +386,14 @@ Retrying soon"
 `;
 
 exports[`Site down: large 1`] = `
+"[image]  [arrow.clockwise]
+(0%)
+[wifi.slash]
+Site unavailable
+Retrying soon"
+`;
+
+exports[`Site down: extraLargePortrait 1`] = `
 "[image]  [arrow.clockwise]
 (0%)
 [wifi.slash]
@@ -335,6 +446,25 @@ January  Goal 63h  28h ahead
 Jan 1  Today  Jan 31"
 `;
 
+exports[`Month done: extraLargePortrait 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  67h / 63h  106 %
+(100%)
+Badge time left  Until 14:00  2:40:00
+(67%)
+This week  Goal reached  13h20
+Mon  (100%)  7h00
+Tue  (71%)  5h00
+Wed  (19%)  1h20
+Thu  (0%)  -
+Fri  (0%)  -
+Sat  (0%)  -
+Sun  (0%)  -
+January  Goal 63h  28h ahead
+[image]
+Jan 1  Today  Jan 31"
+`;
+
 exports[`Month done: accessoryRectangular 1`] = `
 "(100%)   (67%)
 106 %    2:40:00
@@ -375,6 +505,25 @@ Monthly attendance  No target  -
 (0%)
 Badge time left  Until 14:00  2:40:00
 (67%)
+January  No target  68h35
+[image]
+Jan 1  Today  Jan 31"
+`;
+
+exports[`No target: extraLargePortrait 1`] = `
+"[image]  0:00  m  [arrow.clockwise]
+Monthly attendance  No target  -
+(0%)
+Badge time left  Until 14:00  2:40:00
+(67%)
+This week  No target  13h20
+Mon  (100%)  7h00
+Tue  (71%)  5h00
+Wed  (19%)  1h20
+Thu  (0%)  -
+Fri  (0%)  -
+Sat  (0%)  -
+Sun  (0%)  -
 January  No target  68h35
 [image]
 Jan 1  Today  Jan 31"
@@ -421,6 +570,14 @@ Update needed
 Site has changed"
 `;
 
+exports[`Unreadable month: extraLargePortrait 1`] = `
+"[image]  [arrow.clockwise]
+(0%)
+[arrow.down]
+Update needed
+Site has changed"
+`;
+
 exports[`Unreadable month: accessoryRectangular 1`] = `
 "(0%)
 [arrow.down]
@@ -455,6 +612,14 @@ Site has changed"
 `;
 
 exports[`Unreadable badge: large 1`] = `
+"[image]  [arrow.clockwise]
+(0%)
+[arrow.down]
+Update needed
+Site has changed"
+`;
+
+exports[`Unreadable badge: extraLargePortrait 1`] = `
 "[image]  [arrow.clockwise]
 (0%)
 [arrow.down]

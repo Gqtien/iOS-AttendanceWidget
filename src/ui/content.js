@@ -18,6 +18,14 @@ function formatGap(minutes) {
 	return "On track";
 }
 
+function totalMinutes(days) {
+	let total = 0;
+	for (const day of days) {
+		total += day.doneMinutes;
+	}
+	return total;
+}
+
 export function notice({ needsLogin, needsUpdate }) {
 	if (needsLogin) {
 		return {
@@ -105,6 +113,58 @@ export function pickStat(month, badge) {
 		return badge;
 	}
 	return month;
+}
+
+function formatNeed(month, days, today) {
+	if (!month) {
+		return "No target";
+	}
+
+	const minutesLeft = month.targetMinutes - totalMinutes(days);
+	if (minutesLeft < 1) {
+		return "Goal reached";
+	}
+
+	const workdaysLeft = days.slice(today - 1).filter((day) => day.isWorkday).length;
+	if (workdaysLeft < 2) {
+		return `${formatHours(minutesLeft)} left`;
+	}
+
+	const doneBeforeToday = totalMinutes(days.slice(0, today - 1));
+	const perDay = (month.targetMinutes - doneBeforeToday) / workdaysLeft;
+	return `Need ${formatHours(Math.ceil(perDay))} a day`;
+}
+
+function dayStat(name, day, isToday) {
+	if (!day) {
+		return { name, isToday, percent: 0, value: "-" };
+	}
+
+	return {
+		name,
+		isToday,
+		percent: (day.doneMinutes / (7 * 60)) * 100,
+		value: formatHours(day.doneMinutes),
+	};
+}
+
+export function weekStat({ month, days, updatedAt }) {
+	const now = new Date(updatedAt);
+	const today = now.getDate();
+	const weekday = now.getDay() || 7;
+	const monday = today - weekday + 1;
+	const untilToday = days.slice(0, today);
+	const thisWeek = untilToday.slice(-weekday);
+
+	return {
+		caption: ["This week"],
+		detail: formatNeed(month, days, today),
+		value: formatHours(totalMinutes(thisWeek)),
+		days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((name, index) => {
+			const date = monday + index;
+			return dayStat(name, untilToday[date - 1], date === today);
+		}),
+	};
 }
 
 export function chartStat({ month, days, updatedAt }) {

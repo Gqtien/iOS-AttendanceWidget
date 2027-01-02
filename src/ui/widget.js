@@ -4,6 +4,7 @@ import { circle } from "./layouts/circle";
 import { inline } from "./layouts/inline";
 import { large } from "./layouts/large";
 import { medium } from "./layouts/medium";
+import { portrait } from "./layouts/portrait";
 import { rectangle } from "./layouts/rectangle";
 import { small } from "./layouts/small";
 import { COLORS } from "./style";
@@ -15,6 +16,7 @@ const LAYOUTS = {
 	small,
 	medium,
 	large,
+	extraLargePortrait: portrait,
 };
 
 function background() {
