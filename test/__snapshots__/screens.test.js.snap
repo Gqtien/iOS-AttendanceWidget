@@ -596,16 +596,16 @@ exports[`Month done: accessoryInline 1`] = `
 
 exports[`No target: small 1`] = `
 "[image]  0:00  m  [arrow.clockwise]
-(0%)        (67%)
--           2:40:00
-Monthly     Badge
-attendance  time left
-No target   Until 14:00"
+(0%)                   (67%)
+[cup.and.saucer.fill]  2:40:00
+Monthly                Badge
+attendance             time left
+No target              Until 14:00"
 `;
 
 exports[`No target: medium 1`] = `
 "[image]  0:00  m  [arrow.clockwise]
-Monthly attendance  No target  -
+Monthly attendance  No target  [cup.and.saucer.fill]
 (0%)
 Badge time left  Until 14:00  2:40:00
 (67%)"
@@ -613,7 +613,7 @@ Badge time left  Until 14:00  2:40:00
 
 exports[`No target: large 1`] = `
 "[image]  0:00  m  [arrow.clockwise]
-Monthly attendance  No target  -
+Monthly attendance  No target  [cup.and.saucer.fill]
 (0%)
 Badge time left  Until 14:00  2:40:00
 (67%)
@@ -624,9 +624,9 @@ Jan 1  Today  Jan 31"
 
 exports[`No target: extraLarge 1`] = `
 "[image]  0:00  m  [arrow.clockwise]
-Monthly attendance  No target  -       January  No target  68h35
-(0%)                                   [image]
-Badge time left  Until 14:00  2:40:00  Jan 1  Today  Jan 31
+Monthly attendance  No target  [cup.and.saucer.fill]  January  No target  68h35
+(0%)                                                  [image]
+Badge time left  Until 14:00  2:40:00                 Jan 1  Today  Jan 31
 (67%)
 This week  No target  13h20
 Mon  (100%)  7h00
@@ -640,7 +640,7 @@ Sun  (0%)  -"
 
 exports[`No target: extraLargePortrait 1`] = `
 "[image]  0:00  m  [arrow.clockwise]
-Monthly attendance  No target  -
+Monthly attendance  No target  [cup.and.saucer.fill]
 (0%)
 Badge time left  Until 14:00  2:40:00
 (67%)
@@ -658,9 +658,9 @@ Jan 1  Today  Jan 31"
 `;
 
 exports[`No target: accessoryRectangular 1`] = `
-"(0%)     (67%)
--        2:40:00
-Monthly  Badge"
+"(0%)                   (67%)
+[cup.and.saucer.fill]  2:40:00
+Monthly                Badge"
 `;
 
 exports[`No target: accessoryCircular 1`] = `

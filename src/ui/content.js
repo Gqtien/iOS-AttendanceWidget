@@ -59,7 +59,8 @@ export function monthStat(month) {
 	if (!month) {
 		return {
 			percent: 0,
-			value: "-",
+			symbol: "cup.and.saucer.fill",
+			color: COLORS.strong,
 			caption,
 			detail: "No target",
 		};
