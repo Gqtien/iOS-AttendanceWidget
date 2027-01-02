@@ -12,7 +12,7 @@ function addStats(body, [month, badge]) {
 		return;
 	}
 
-	const text = stat.percent ? `${stat.value} · ${stat.detail}` : stat.detail;
+	const text = stat.value?.endsWith("%") ? `${stat.value} · ${stat.detail}` : stat.detail;
 	addSymbol(body, stat.symbol ?? "calendar", COLORS.strong, SYMBOL_SIZE);
 	addText(body, text, COLORS.strong, FONTS.text);
 }

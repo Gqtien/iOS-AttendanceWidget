@@ -219,3 +219,9 @@ test("week goes from monday to sunday", async () => {
 	const phone = await signedIn(time(11, 10));
 	expect(await phone.addWidget("extraLargePortrait")).toShow("27h15");
 });
+
+test("inline widget shows month at 0 %", async () => {
+	const phone = await signedIn();
+	phone.month = "<span>00:00</span> <span>/</span> <span>140:00</span>";
+	expect(await phone.addWidget("accessoryInline")).toShow("0 % · 0h / 140h");
+});
