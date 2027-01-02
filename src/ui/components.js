@@ -44,7 +44,10 @@ export function addSymbol(stack, name, color, size) {
 function addCountdown(stack, endsAt, size) {
 	const showsHours = endsAt - Date.now() >= HOUR_MS;
 	const font = showsHours ? size.longValueFont : size.valueFont;
-	addTimer(stack, endsAt, COLORS.strong, font).centerAlignText();
+	const countdown = addTimer(stack, endsAt, COLORS.strong, font);
+	countdown.centerAlignText();
+	// always-on display writes it in words so it needs more lines
+	countdown.lineLimit = 3;
 }
 
 export function addValue(stack, { symbol, color = COLORS.accent, endsAt, value }, size) {
