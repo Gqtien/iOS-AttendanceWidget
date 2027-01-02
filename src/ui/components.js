@@ -32,13 +32,13 @@ export function addLine(stack, width, text, color, font = FONTS.text) {
 	addText(cell, text, color, font);
 }
 
-function addSymbol(stack, name) {
+export function addSymbol(stack, name, color, size) {
 	const symbol = SFSymbol.named(name);
-	symbol.applyFont(Font.semiboldSystemFont(17));
+	symbol.applyFont(Font.semiboldSystemFont(size));
 
 	const image = stack.addImage(symbol.image);
-	image.imageSize = new Size(17, 17);
-	image.tintColor = COLORS.accent;
+	image.imageSize = new Size(size, size);
+	image.tintColor = color;
 }
 
 function addCountdown(stack, endsAt, size) {
@@ -47,10 +47,10 @@ function addCountdown(stack, endsAt, size) {
 	addTimer(stack, endsAt, COLORS.strong, font).centerAlignText();
 }
 
-export function addValue(stack, { symbol, endsAt, value }, size) {
+export function addValue(stack, { symbol, color = COLORS.accent, endsAt, value }, size) {
 	const cell = addCell(stack, size.valueWidth, size.valueHeight);
 	if (symbol) {
-		addSymbol(cell, symbol);
+		addSymbol(cell, symbol, color, 17);
 	} else if (endsAt) {
 		addCountdown(cell, endsAt, size);
 	} else {

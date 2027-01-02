@@ -1,7 +1,13 @@
+import logo from "../../assets/logo.png" with { type: "base64" };
 import { HOUR_MS } from "../../settings";
-import { addCell, addColumn, addLine, addRingWithValue, addText, addTimer } from "../components";
-import { addLogo, addRefresh } from "../icons";
+import { addCell, addColumn, addLine, addRingWithValue, addSymbol, addText, addTimer } from "../components";
 import { COLORS, COLUMN_WIDTH, CONTENT_WIDTH, FONTS, GAPS, LINE_HEIGHT, RINGS } from "../style";
+
+function addLogo(stack) {
+	const image = stack.addImage(Image.fromData(Data.fromBase64String(logo)));
+	image.imageSize = new Size(62, 17);
+	image.tintColor = COLORS.strong;
+}
 
 function addMinutes(stack, updatedAt) {
 	const minutesWidth = 24;
@@ -34,7 +40,7 @@ function addHeader(body, updatedAt) {
 		addAge(header, updatedAt);
 		header.addSpacer(6);
 	}
-	addRefresh(header);
+	addSymbol(header, "arrow.clockwise", COLORS.label, 12);
 }
 
 function addStats(body, stats, updatedAt) {
