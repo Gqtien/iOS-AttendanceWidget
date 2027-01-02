@@ -2,6 +2,7 @@ import { DASHBOARD_URL, REFRESH_MS } from "../settings";
 import { badgeStat, monthStat, notice } from "./content";
 import { circle } from "./layouts/circle";
 import { inline } from "./layouts/inline";
+import { landscape } from "./layouts/landscape";
 import { large } from "./layouts/large";
 import { medium } from "./layouts/medium";
 import { portrait } from "./layouts/portrait";
@@ -16,6 +17,7 @@ const LAYOUTS = {
 	small,
 	medium,
 	large,
+	extraLarge: landscape,
 	extraLargePortrait: portrait,
 };
 

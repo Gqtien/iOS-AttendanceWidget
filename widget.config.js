@@ -11,6 +11,7 @@ export default {
 		"small",
 		"medium",
 		"large",
+		"extraLarge",
 		"extraLargePortrait",
 		"accessoryRectangular",
 		"accessoryCircular",
