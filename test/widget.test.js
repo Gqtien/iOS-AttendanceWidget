@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { DASHBOARD_URL } from "../src/settings";
 import { StudentPhone } from "./phone";
 import scenarios, { badgedFor, signedIn } from "./scenarios";
 
@@ -131,4 +132,38 @@ test("login again alone when session ends", async () => {
 	await phone.wait("25h");
 	expect(widget).toShow("73 %");
 	expect(phone.openedPages).toHaveLength(1);
+});
+
+test("inline widget shows badge then month", async () => {
+	const phone = await badgedFor("3h");
+	const widget = await phone.addWidget("accessoryInline");
+	expect(widget).toShow("1:00:00");
+
+	await phone.wait("1h");
+	expect(widget).toShow("73 % · 67h / 91h");
+});
+
+test("tap on inline widget opens the site", async () => {
+	const phone = await signedIn();
+	const widget = await phone.addWidget("accessoryInline");
+
+	await widget.tap();
+	expect(phone.openedPages.at(-1)).toBe(DASHBOARD_URL);
+});
+
+test("inline widget accepts month without target", async () => {
+	const phone = await signedIn();
+	phone.month = "Aucune présence requise pour ce mois-ci";
+	expect(await phone.addWidget("accessoryInline")).toShow("No target");
+});
+
+test("inline widget follows its parameter", async () => {
+	const phone = await badgedFor("3h");
+	const month = await phone.addWidget("accessoryInline", "month");
+	const badge = await phone.addWidget("accessoryInline", "badge");
+	expect(month).toShow("73 % · 67h / 91h");
+	expect(badge).toShow("1:00:00");
+
+	await phone.wait("1h");
+	expect(badge).toShow("Inactive");
 });

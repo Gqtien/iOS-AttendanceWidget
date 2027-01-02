@@ -29,6 +29,11 @@ exports[`Active badge: accessoryCircular 1`] = `
 Badge"
 `;
 
+exports[`Active badge: accessoryInline 1`] = `
+"[timer]
+2:40:00"
+`;
+
 exports[`Less than 1h: small 1`] = `
 "[image]  0:00  m  [arrow.clockwise]
 (73%)       (17%)
@@ -56,6 +61,11 @@ exports[`Less than 1h: accessoryCircular 1`] = `
 "(17%)
 40:00
 Badge"
+`;
+
+exports[`Less than 1h: accessoryInline 1`] = `
+"[timer]
+40:00"
 `;
 
 exports[`No badge: small 1`] = `
@@ -87,6 +97,11 @@ exports[`No badge: accessoryCircular 1`] = `
 Monthly"
 `;
 
+exports[`No badge: accessoryInline 1`] = `
+"[calendar]
+73 % · 67h / 91h"
+`;
+
 exports[`Badge ended: small 1`] = `
 "[image]  0:00  m  [arrow.clockwise]
 (73%)       (0%)
@@ -116,6 +131,11 @@ exports[`Badge ended: accessoryCircular 1`] = `
 Monthly"
 `;
 
+exports[`Badge ended: accessoryInline 1`] = `
+"[calendar]
+73 % · 67h / 91h"
+`;
+
 exports[`Not logged in: small 1`] = `
 "[image]  [arrow.clockwise]
 (0%)
@@ -142,6 +162,11 @@ exports[`Not logged in: accessoryCircular 1`] = `
 "(0%)
 [lock.fill]
 Login"
+`;
+
+exports[`Not logged in: accessoryInline 1`] = `
+"[lock.fill]
+Login needed"
 `;
 
 exports[`Offline: small 1`] = `
@@ -173,6 +198,11 @@ exports[`Offline: accessoryCircular 1`] = `
 Badge"
 `;
 
+exports[`Offline: accessoryInline 1`] = `
+"[timer]
+40:00"
+`;
+
 exports[`Site down: small 1`] = `
 "[image]  [arrow.clockwise]
 (0%)
@@ -199,6 +229,11 @@ exports[`Site down: accessoryCircular 1`] = `
 "(0%)
 [wifi.slash]
 Offline"
+`;
+
+exports[`Site down: accessoryInline 1`] = `
+"[wifi.slash]
+Site unavailable"
 `;
 
 exports[`Month done: small 1`] = `
@@ -230,6 +265,11 @@ exports[`Month done: accessoryCircular 1`] = `
 Badge"
 `;
 
+exports[`Month done: accessoryInline 1`] = `
+"[timer]
+2:40:00"
+`;
+
 exports[`No target: small 1`] = `
 "[image]  0:00  m  [arrow.clockwise]
 (0%)        (67%)
@@ -257,6 +297,11 @@ exports[`No target: accessoryCircular 1`] = `
 "(67%)
 2:40:00
 Badge"
+`;
+
+exports[`No target: accessoryInline 1`] = `
+"[timer]
+2:40:00"
 `;
 
 exports[`Unreadable month: small 1`] = `
@@ -287,6 +332,11 @@ exports[`Unreadable month: accessoryCircular 1`] = `
 Update"
 `;
 
+exports[`Unreadable month: accessoryInline 1`] = `
+"[arrow.down]
+Update needed"
+`;
+
 exports[`Unreadable badge: small 1`] = `
 "[image]  [arrow.clockwise]
 (0%)
@@ -313,4 +363,9 @@ exports[`Unreadable badge: accessoryCircular 1`] = `
 "(0%)
 [arrow.down]
 Update"
+`;
+
+exports[`Unreadable badge: accessoryInline 1`] = `
+"[arrow.down]
+Update needed"
 `;

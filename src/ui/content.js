@@ -78,3 +78,14 @@ export function badgeStat(badge) {
 		detail: `Until ${clock}`,
 	};
 }
+
+export function pickStat(month, badge) {
+	const choice = args.widgetParameter?.trim().toLowerCase();
+	if (choice?.startsWith("m")) {
+		return month;
+	}
+	if (choice?.startsWith("b") || badge.endsAt) {
+		return badge;
+	}
+	return month;
+}

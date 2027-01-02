@@ -1,16 +1,6 @@
 import { addCell, addRing, addText, addValue } from "../components";
+import { pickStat } from "../content";
 import { COLORS, FONTS, RINGS } from "../style";
-
-function pickStat(month, badge) {
-	const choice = args.widgetParameter?.trim().toLowerCase();
-	if (choice?.startsWith("m")) {
-		return month;
-	}
-	if (choice?.startsWith("b") || badge.endsAt) {
-		return badge;
-	}
-	return month;
-}
 
 function addCircle(body, stat) {
 	const size = RINGS.circle;

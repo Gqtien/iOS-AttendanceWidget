@@ -1,6 +1,7 @@
 import { DASHBOARD_URL, REFRESH_MS } from "../settings";
 import { badgeStat, monthStat, notice } from "./content";
 import { circle } from "./layouts/circle";
+import { inline } from "./layouts/inline";
 import { medium } from "./layouts/medium";
 import { rectangle } from "./layouts/rectangle";
 import { small } from "./layouts/small";
@@ -8,7 +9,7 @@ import { COLORS } from "./style";
 
 const LAYOUTS = {
 	accessoryCircular: circle,
-	accessoryInline: rectangle,
+	accessoryInline: inline,
 	accessoryRectangular: rectangle,
 	small,
 	medium,
@@ -33,6 +34,10 @@ function addCentered(stack) {
 }
 
 function addBody(widget, layout, needsLogin) {
+	if (layout === inline) {
+		return widget;
+	}
+
 	const button = widget.addStack();
 	if (!needsLogin) {
 		button.setAction("Refresh", { id: "refresh" });
